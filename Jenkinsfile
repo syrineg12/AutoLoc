@@ -1,6 +1,9 @@
-
 pipeline {
     agent any
+
+    triggers {
+        pollSCM('* * * * *')
+    }
 
     stages {
 
@@ -23,6 +26,8 @@ pipeline {
             steps {
                 echo 'Creation du livrable'
                 sh './mvnw -B package -DskipTests'
+                sh 'ls -l target/*.jar'
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
     }
@@ -33,6 +38,11 @@ pipeline {
         }
         failure {
             echo 'La pipeline a echoue !'
+            mail to: 'guizanisyrine@gmail.com',
+                 subject: "Echec du build ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: """Le build ${env.JOB_NAME} #${env.BUILD_NUMBER} a echoue.
+
+Voir les details : ${env.BUILD_URL}console"""
         }
     }
 }
