@@ -7,6 +7,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 class AutoLocApplicationTests {
 
     @Test
+    void testEchecVolontaire() {
+        org.junit.jupiter.api.Assertions.fail("Echec volontaire pour tester l'email");
+    }
     void contextLoads() {
     }
 
